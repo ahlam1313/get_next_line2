@@ -106,11 +106,3 @@ char	*get_next_line(int fd)
 	stash = update_stash(stash);
 	return (line);
 }
-
-
-#include <fcntl.h>
-int main ()
-{
-	char * x = get_next_line(open("zahra.txt", O_RDONLY));
-	printf("%s\n", x);	
-}
