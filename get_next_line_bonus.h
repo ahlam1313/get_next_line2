@@ -30,12 +30,12 @@
 # endif
 
 size_t	ft_strlen(char *x);
-char	*ft_strchr(char *x, char c);
+char	*ft_strchr(char *x, int c);
 char	*ft_strjoin(char *s1, char *s2);
 char	*ft_free(char *s1, char *s2);
 char	*stash_read(char *stash, int fd);
 char	*single_line(char *stash);
-char	*update_stash(char *stash);
+char	*update_stash(char *stash, char **line);
 char	*get_next_line(int fd);
 
 #endif
