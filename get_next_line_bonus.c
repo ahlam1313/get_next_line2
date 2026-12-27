@@ -93,7 +93,7 @@ char	*get_next_line(int fd)
 	static char	*stash[SIZE];
 	char		*line;
 
-	if (fd < 0 || fd >= FD_MAX || BUFFER_SIZE <= 0 || FD_MAX < 0 || FD_MAX > 1048576)
+	if (fd < 0 || fd >= FD_MAX || BUFFER_SIZE <= 0 || FD_MAX <= 0 || FD_MAX > 1048576)
         return (NULL);
 	stash[fd] = stash_read(stash[fd], fd);
 	if (stash[fd] == NULL)
