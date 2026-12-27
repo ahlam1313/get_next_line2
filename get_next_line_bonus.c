@@ -84,7 +84,7 @@ char	*update_stash(char *stash, char **line)
 		free(*line);
 		*line = NULL;
 	}
-	free (stash)
+	free (stash);
 	return (new);
 }
 
