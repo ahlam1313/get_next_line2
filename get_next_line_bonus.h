@@ -22,11 +22,15 @@
 # endif
 
 # ifndef FD_MAX
-#  define FD_MAX 1024
+#  define FD_MAX 1048576
 # endif
 
-# if FD_MAX < 1 || FD_MAX > 1048576
-#  error "FD_MAX must be between 1 and 1048576"
+# undef SIZE
+
+# if FD_MAX <= 0 || FD_MAX > 1048576
+#  define SIZE 1
+# else
+#  define SIZE FD_MAX
 # endif
 
 size_t	ft_strlen(char *x);
