@@ -66,7 +66,7 @@ char	*single_line(char *stash)
 	return (new);
 }
 
-char	*update_stash(char *stash)
+char	*update_stash(char *stash, char **line)
 {
 	char	*new;
 	size_t	counter;
@@ -79,7 +79,12 @@ char	*update_stash(char *stash)
 	if (stash[counter] == '\0')
 		return (ft_free(stash, NULL));
 	new = ft_strjoin(stash + counter, NULL);
-	free (stash);
+	if (new == NULL)
+	{
+		free(*line);
+		*line = NULL;
+	}
+	free (stash)
 	return (new);
 }
 
@@ -100,6 +105,6 @@ char	*get_next_line(int fd)
 		stash[fd] = NULL;
 		return (NULL);
 	}
-	stash[fd] = update_stash(stash[fd]);
+	stash[fd] = update_stash(stash[fd], &line);
 	return (line);
 }
