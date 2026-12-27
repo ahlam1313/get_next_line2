@@ -128,4 +128,5 @@ line_a = get_next_line(fd_a);
 - **Use of AI:** An AI assistant was used as a learning and review tool throughout this project. It was used to:
   - Explain the underlying systems concepts needed to understand the project.
   - Reason through specific edge cases.
+  - Help me draft this README.
 \`\`\`
