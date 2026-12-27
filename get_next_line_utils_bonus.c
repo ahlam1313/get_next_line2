@@ -26,7 +26,7 @@ size_t	ft_strlen(char *x)
 	return (counter);
 }
 
-char	*ft_strchr(char *x, char c)
+char	*ft_strchr(char *x, int c)
 {
 	unsigned char		*a;
 	unsigned char		b;
