@@ -52,7 +52,7 @@ This function relies on the following concepts:
 Compile with:
 
 \`\`\`bash
-cc -Wall -Wextra -Werror -D BUFFER_SIZE=n get_next_line.c get_next_line_utils.c
+cc -Wall -Wextra -Werror -D BUFFER_SIZE=n get_next_line.c get_next_line_utils.c main.c
 \`\`\`
 
 `-D BUFFER_SIZE=n` sets the size of each `read()` call to `n` bytes; the project also compiles **without** this flag, falling back to the default of 42 defined in the header.
@@ -60,7 +60,7 @@ cc -Wall -Wextra -Werror -D BUFFER_SIZE=n get_next_line.c get_next_line_utils.c
 The bonus part compiles the same way, using its own files:
 
 \`\`\`bash
-cc -Wall -Wextra -Werror -D BUFFER_SIZE=n get_next_line_bonus.c get_next_line_utils_bonus.c
+cc -Wall -Wextra -Werror -D BUFFER_SIZE=n get_next_line_bonus.c get_next_line_utils_bonus.c main.c
 \`\`\`
 
 ### Usage
@@ -104,7 +104,7 @@ line_a = get_next_line(fd_a);
 
 ## Algorithm
 
-`get_next_line` reads from `fd` in chunks of up to `BUFFER_SIZE` bytes via `read()` and joins chunks into a `static` heap string (**stash**) preserved across calls (`stash[OPEN_MAX]` in the bonus version to track each file descriptor separately).
+`get_next_line` reads from `fd` in chunks of up to `BUFFER_SIZE` bytes via `read()` and joins chunks into a `static` heap string (**stash**) preserved across calls (`stash[SIZE]` in the bonus version to track each file descriptor separately).
 
 1. **Read until `\n`, EOF, or error:** If `stash` does not already contain `\n`, loop calling `read(fd, buff, BUFFER_SIZE)` and joining each chunk onto `stash` until `\n` is present, `read()` returns `0` (end of file), or `read()` returns `< 0` (error).
 2. **Extract one line:** Allocate and return a string from the start of `stash` through the first `\n`, or through the end of `stash` at EOF when no `\n` is present; return `NULL` if nothing remains or an error occurred.
@@ -120,7 +120,7 @@ line_a = get_next_line(fd_a);
 - **Chunked `read()` calls instead of single-byte reads:** Each `read()` crosses from user space into kernel space; reading `BUFFER_SIZE` bytes per call reduces syscall overhead while still stopping early once `\n` is reached.
 - **No `lseek()`:** Forbidden by the subject, and unnecessary because the kernel tracks each open descriptor's offset automatically between `read()` calls.
 - **Function-scoped `static` instead of globals:** Keeps state across calls without exposing global variables, and guarantees zero-initialization (`NULL`) before the first call.
-- **One `static` array in the bonus (`stash[OPEN_MAX]`):** Meets the single-static-variable rule, isolates each descriptor's buffered state across interleaved calls, and guards against out-of-range `fd` values.
+- **One `static` array in the bonus (`stash[SIZE]`):** `SIZE` comes from `FD_MAX`. Its maximum accepted value is 1048576, which is also the default. This keeps each descriptor's data separate, and out-of-range `fd` values are rejected.
 
 ## Resources
 
